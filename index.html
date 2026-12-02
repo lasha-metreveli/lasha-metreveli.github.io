@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ლაშა მეტრეველი | Lasha Metreveli — Front-End Developer</title>
+  <meta name="description" content="ლაშა მეტრეველი (Lasha Metreveli) — Front-End დეველოპერი საქართველოდან. HTML, CSS, SCSS, JavaScript, TypeScript, React, Angular.">
+  <meta name="author" content="Lasha Metreveli">
+  <meta name="theme-color" content="#0a0b10" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://fagus8.github.io/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fagus8.github.io/">
+  <meta property="og:title" content="Lasha Metreveli — Front-End Developer">
+  <meta property="og:description" content="Front-End დეველოპერი საქართველოდან — React, TypeScript, JavaScript.">
+  <meta property="og:locale" content="ka_GE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Favicon (SVG, ინიციალები) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b12'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='28' fill='%238b9cff'%3ELM%3C/text%3E%3C/svg%3E">
+
+  <!-- შრიფტები -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- თემა ჩაიტვირთოს ციმციმის გარეშე -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <style>
+    :root {
+      --font-sans: "Inter", "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max: 1100px;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0a0b10;
+      --bg-soft: #0f1118;
+      --surface: #12141c;
+      --surface-2: #171a24;
+      --border: rgba(255, 255, 255, .08);
+      --border-strong: rgba(255, 255, 255, .16);
+      --text: #e8eaed;
+      --muted: #9aa3ae;
+      --faint: #6b7480;
+      --accent: #8b9cff;
+      --accent-strong: #a5b1ff;
+      --accent-ink: #0b0d1f;
+      --accent-soft: rgba(139, 156, 255, .13);
+      --glow: rgba(139, 156, 255, .22);
+      --code-key: #93c5fd;
+      --code-str: #fcd34d;
+      --code-kw: #f0abfc;
+      color-scheme: dark;
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f8fc;
+      --bg-soft: #eef0f7;
+      --surface: #ffffff;
+      --surface-2: #f9fafd;
+      --border: rgba(20, 24, 31, .09);
+      --border-strong: rgba(20, 24, 31, .18);
+      --text: #15181d;
+      --muted: #555d68;
+      --faint: #7a828c;
+      --accent: #4f46e5;
+      --accent-strong: #4338ca;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(79, 70, 229, .09);
+      --glow: rgba(79, 70, 229, .14);
+      --code-key: #1d4ed8;
+      --code-str: #a16207;
+      --code-kw: #a21caf;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color .3s var(--ease), color .3s var(--ease);
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      padding: 10px 16px; border-radius: var(--radius-sm);
+      background: var(--accent); color: var(--accent-ink); font-weight: 600;
+      transition: top .2s var(--ease);
+    }
+    .skip-link:focus { top: 16px; }
+
+    .container { width: min(var(--max), 100% - 48px); margin-inline: auto; }
+    .mono { font-family: var(--font-mono); }
+
+    /* ---------- Header ---------- */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      backdrop-filter: saturate(160%) blur(14px);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s var(--ease);
+    }
+    .header.scrolled { border-bottom-color: var(--border); }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .logo {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 600; letter-spacing: -.01em;
+    }
+    .logo-mark {
+      display: grid; place-items: center;
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--text); color: var(--bg);
+      font-family: var(--font-mono); font-size: 13px; font-weight: 500;
+    }
+    .nav { display: flex; align-items: center; gap: 4px; }
+    .nav-links { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a {
+      display: block; padding: 8px 12px; border-radius: 8px;
+      font-size: 15px; color: var(--muted);
+      transition: color .2s, background-color .2s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--accent-soft); }
+    .nav-tools { display: flex; align-items: center; gap: 6px; margin-left: 10px; }
+    .icon-btn {
+      display: inline-grid; place-items: center;
+      min-width: 38px; height: 38px; padding: 0 10px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      font-family: var(--font-mono); font-size: 13px; font-weight: 500;
+      transition: border-color .2s, background-color .2s, transform .2s;
+    }
+    .icon-btn:hover { border-color: var(--border-strong); }
+    .icon-btn:active { transform: scale(.96); }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .theme-icon-sun { display: none; }
+    [data-theme="dark"] .theme-icon-sun { display: block; }
+    [data-theme="dark"] .theme-icon-moon { display: none; }
+    .menu-btn { display: none; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 96px 0 112px;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+      opacity: .7;
+    }
+    .hero::after {
+      content: ""; position: absolute; z-index: -1;
+      width: 620px; height: 620px; right: -160px; top: -200px;
+      background: radial-gradient(circle, var(--glow), transparent 65%);
+      filter: blur(20px);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr .85fr;
+      align-items: center; gap: 56px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 14px 6px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 14px; color: var(--muted);
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .hero h1 {
+      margin: 22px 0 6px;
+      font-size: clamp(40px, 6.4vw, 72px);
+      line-height: 1.05; letter-spacing: -.035em; font-weight: 700;
+    }
+    .hero-alt {
+      margin: 0 0 22px;
+      font-family: var(--font-mono); font-size: 15px; color: var(--faint);
+    }
+    .hero-tagline {
+      max-width: 540px; margin: 0 0 34px;
+      font-size: clamp(17px, 2vw, 19px); color: var(--muted);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      height: 48px; padding: 0 22px; border-radius: 12px;
+      font-size: 15px; font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform .2s var(--ease), background-color .2s, border-color .2s, box-shadow .2s;
+    }
+    .btn svg { width: 17px; height: 17px; transition: transform .2s var(--ease); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { background: var(--accent-strong); box-shadow: 0 8px 28px -8px var(--glow); }
+    .btn-primary:hover svg { transform: translateX(3px); }
+    .btn-ghost { border-color: var(--border-strong); background: var(--surface); }
+    .btn-ghost:hover { border-color: var(--text); }
+    .btn:active { transform: scale(.98); }
+
+    .code-card {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .5);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex; align-items: center; gap: 7px;
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .code-head span { width: 11px; height: 11px; border-radius: 50%; background: var(--border-strong); }
+    .code-head p { margin: 0 0 0 auto; font-family: var(--font-mono); font-size: 12px; color: var(--faint); }
+    .code-card pre {
+      margin: 0; padding: 22px 22px 24px;
+      font-family: var(--font-mono); font-size: 14px; line-height: 1.85;
+      color: var(--muted); overflow-x: auto;
+    }
+    .tk-kw { color: var(--code-kw); }
+    .tk-key { color: var(--code-key); }
+    .tk-str { color: var(--code-str); }
+    .tk-txt { color: var(--text); }
+    .caret {
+      display: inline-block; width: 8px; height: 1.1em; margin-left: 2px;
+      vertical-align: text-bottom; background: var(--accent);
+      animation: blink 1.1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ---------- Sections ---------- */
+    section { scroll-margin-top: 76px; }
+    .section { padding: 96px 0; border-top: 1px solid var(--border); }
+    .section-head { margin-bottom: 48px; }
+    .section-label {
+      display: block; margin-bottom: 10px;
+      font-family: var(--font-mono); font-size: 13px; color: var(--accent);
+    }
+    .section h2 {
+      margin: 0; font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.15; letter-spacing: -.03em; font-weight: 700;
+    }
+    .section-sub { margin: 12px 0 0; max-width: 560px; color: var(--muted); }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: start; }
+    .about-text p { margin: 0 0 18px; color: var(--muted); }
+    .about-text p:first-child { color: var(--text); font-size: 19px; }
+    .timeline-title {
+      margin: 0 0 18px; font-size: 14px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .08em; color: var(--faint);
+    }
+    .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+    .timeline::before {
+      content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px;
+      width: 1px; background: var(--border-strong);
+    }
+    .timeline li { position: relative; padding: 0 0 26px 30px; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      content: ""; position: absolute; left: 0; top: 8px;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--border-strong);
+    }
+    .timeline li.current::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+    .tl-meta { font-family: var(--font-mono); font-size: 13px; color: var(--faint); }
+    .tl-title { display: block; margin: 2px 0; font-weight: 600; line-height: 1.4; }
+    .tl-org { font-size: 15px; color: var(--muted); }
+    .badge {
+      display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px;
+      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      background: var(--accent-soft); color: var(--accent);
+    }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-group {
+      padding: 24px; border-radius: var(--radius);
+      border: 1px solid var(--border); background: var(--surface);
+      transition: border-color .25s, transform .25s var(--ease);
+    }
+    .skill-group:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .skill-group h3 {
+      margin: 0 0 16px; font-size: 14px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .08em; color: var(--faint);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .chip {
+      padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+      font-size: 14px; font-weight: 500;
+    }
+
+    /* Projects */
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project {
+      position: relative; display: flex; flex-direction: column;
+      padding: 28px; border-radius: var(--radius);
+      border: 1px solid var(--border); background: var(--surface);
+      transition: border-color .25s, transform .25s var(--ease), box-shadow .25s;
+    }
+    .project:hover {
+      border-color: var(--border-strong); transform: translateY(-3px);
+      box-shadow: 0 24px 60px -36px rgba(0, 0, 0, .55);
+    }
+    .project-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .project-icon {
+      display: grid; place-items: center; width: 46px; height: 46px;
+      border-radius: 12px; background: var(--accent-soft); color: var(--accent);
+    }
+    .project-icon svg { width: 22px; height: 22px; }
+    .project-num { font-family: var(--font-mono); font-size: 13px; color: var(--faint); }
+    .project h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.02em; }
+    .project p { margin: 0 0 20px; color: var(--muted); font-size: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 22px; padding: 0; }
+    .tags li {
+      padding: 3px 10px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 12px;
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    .project-links { display: flex; gap: 18px; margin-top: auto; }
+    .link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 15px; font-weight: 600; color: var(--text);
+      border-bottom: 1px solid transparent; transition: border-color .2s, color .2s;
+    }
+    .link:hover { color: var(--accent); border-bottom-color: currentColor; }
+    .link svg { width: 15px; height: 15px; }
+    .project.more {
+      justify-content: center; align-items: flex-start;
+      border-style: dashed; background: transparent;
+    }
+    .projects-grid .project.more:nth-child(odd) { grid-column: 1 / -1; }
+    .project.more .stretched::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+
+    /* Contact */
+    .contact-card {
+      position: relative; overflow: hidden;
+      padding: clamp(36px, 6vw, 72px); border-radius: 24px;
+      border: 1px solid var(--border); background: var(--surface);
+      text-align: center;
+    }
+    .contact-card::before {
+      content: ""; position: absolute; inset: auto 0 -60% 0; height: 100%;
+      background: radial-gradient(ellipse at center, var(--glow), transparent 65%);
+      pointer-events: none;
+    }
+    .contact-card h2 { margin: 0 auto 14px; max-width: 640px; }
+    .contact-card p { margin: 0 auto 32px; max-width: 520px; color: var(--muted); }
+    .contact-links { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .contact-links svg { width: 18px; height: 18px; }
+
+    /* Footer */
+    .footer { padding: 36px 0 48px; color: var(--faint); font-size: 14px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    .footer a:hover { color: var(--text); }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .no-js .reveal { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 64px 0 88px; }
+    }
+    @media (max-width: 760px) {
+      .menu-btn { display: inline-grid; }
+      .nav-links {
+        position: absolute; left: 0; right: 0; top: 68px;
+        flex-direction: column; gap: 0; padding: 8px 16px 16px;
+        background: var(--bg); border-bottom: 1px solid var(--border);
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 8px; font-size: 17px; border-radius: 0; border-bottom: 1px solid var(--border); }
+      .nav-links li:last-child a { border-bottom: 0; }
+      .nav-tools { margin-left: 0; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .section { padding: 72px 0; }
+    }
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .container { width: min(var(--max), 100% - 32px); }
+      .skills-grid { grid-template-columns: 1fr; }
+      .btn { flex: 1 1 auto; justify-content: center; }
+      .code-card pre { font-size: 12.5px; padding: 18px; }
+      .logo-text { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body class="no-js">
+  <a class="skip-link" href="#main" data-i18n="skip">გადასვლა კონტენტზე</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="Lasha Metreveli — home">
+        <span class="logo-mark" aria-hidden="true">LM</span>
+        <span class="logo-text" data-i18n="logo">ლაშა მეტრეველი</span>
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about" data-i18n="nav.about">ჩემ შესახებ</a></li>
+          <li><a href="#skills" data-i18n="nav.skills">უნარები</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">პროექტები</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">კონტაქტი</a></li>
+        </ul>
+        <div class="nav-tools">
+          <button class="icon-btn" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+          <button class="icon-btn" id="theme-toggle" type="button" data-i18n-aria="aria.theme" aria-label="თემის შეცვლა">
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-i18n-aria="aria.menu" aria-label="მენიუ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow reveal"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Front-End დეველოპერი · საქართველო</span></span>
+          <h1 class="reveal" data-i18n="hero.name">ლაშა მეტრეველი</h1>
+          <p class="hero-alt reveal" data-i18n="hero.alt">Lasha Metreveli</p>
+          <p class="hero-tagline reveal" data-i18n="hero.tagline">ვქმნი სუფთა, რესპონსიულ და მოსახერხებელ ვებ-ინტერფეისებს — დეტალებზე ყურადღებით და მომხმარებელზე ორიენტირებით.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#projects">
+              <span data-i18n="hero.cta1">პროექტების ნახვა</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2">დამიკავშირდი</a>
+          </div>
+        </div>
+
+        <div class="code-card reveal" aria-hidden="true">
+          <div class="code-head"><span></span><span></span><span></span><p>developer.ts</p></div>
+<pre><span class="tk-kw">const</span> <span class="tk-txt">developer</span> = {
+  <span class="tk-key">name</span>: <span class="tk-str">"Lasha Metreveli"</span>,
+  <span class="tk-key">role</span>: <span class="tk-str">"Front-End Developer"</span>,
+  <span class="tk-key">location</span>: <span class="tk-str">"Georgia"</span>,
+  <span class="tk-key">stack</span>: [<span class="tk-str">"React"</span>, <span class="tk-str">"TypeScript"</span>, <span class="tk-str">"SCSS"</span>],
+  <span class="tk-key">focus</span>: <span class="tk-str">"clean, accessible UI"</span>,
+  <span class="tk-key">coffee</span>: <span class="tk-kw">true</span>,
+};<span class="caret"></span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">01 /</span>
+          <h2 id="about-title" data-i18n="about.title">ჩემ შესახებ</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p data-i18n="about.p1">გამარჯობა! მე ვარ ლაშა — Front-End დეველოპერი საქართველოდან. ვქმნი ვებ-გვერდებსა და აპლიკაციებს, სადაც სუფთა კოდი და კარგი დიზაინი ერთად მუშაობს.</p>
+            <p data-i18n="about.p2">ვმუშაობ HTML-ით, CSS-ით, JavaScript-ით, SCSS-ით, TypeScript-ით, React-ით და Angular-ით. მიყვარს რთული ამოცანის მარტივ, სწრაფ და ყველასთვის ხელმისაწვდომ ინტერფეისად ქცევა.</p>
+            <p data-i18n="about.p3">ამჟამად ვაგრძელებ სწავლას პროგრამული უზრუნველყოფის დეველოპინგის მიმართულებით და მუდმივად ვხვეწ ჩემს უნარებს ახალ პროექტებზე მუშაობით.</p>
+          </div>
+
+          <div class="reveal">
+            <h3 class="timeline-title" data-i18n="edu.title">განათლება</h3>
+            <ol class="timeline">
+              <li class="current">
+                <span class="tl-meta" data-i18n="edu.1.date">2026 — დღემდე</span>
+                <span class="tl-title"><span data-i18n="edu.1.title">პროგრამული უზრუნველყოფის დეველოპინგი</span><span class="badge" data-i18n="edu.now">მიმდინარე</span></span>
+                <span class="tl-org">Skillwill</span>
+              </li>
+              <li>
+                <span class="tl-meta">2026</span>
+                <span class="tl-title" data-i18n="edu.2.title">Front-End დეველოპმენტი (მე-4 დონე)</span>
+                <span class="tl-org">Skillwill</span>
+              </li>
+              <li>
+                <span class="tl-meta" data-i18n="edu.3.date">სერტიფიკატი</span>
+                <span class="tl-title">Front-End Development</span>
+                <span class="tl-org">IT Step Academy</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">02 /</span>
+          <h2 id="skills-title" data-i18n="skills.title">უნარები</h2>
+          <p class="section-sub" data-i18n="skills.sub">ტექნოლოგიები და ინსტრუმენტები, რომლებსაც ყოველდღიურად ვიყენებ.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <h3 data-i18n="skills.core">ძირითადი</h3>
+            <ul class="chips"><li class="chip">HTML5</li><li class="chip">CSS3</li><li class="chip">SCSS</li><li class="chip">JavaScript</li><li class="chip">TypeScript</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3 data-i18n="skills.frameworks">ფრეიმვორკები</h3>
+            <ul class="chips"><li class="chip">React</li><li class="chip">Angular</li><li class="chip">Bootstrap</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3 data-i18n="skills.tools">ინსტრუმენტები</h3>
+            <ul class="chips"><li class="chip">Git</li><li class="chip">GitHub</li><li class="chip">VS Code</li><li class="chip">Linux</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">03 /</span>
+          <h2 id="projects-title" data-i18n="projects.title">პროექტები</h2>
+          <p class="section-sub" data-i18n="projects.sub">ნამუშევრები, რომლებზეც ვიმუშავე — კოდი ღიაა GitHub-ზე.</p>
+        </div>
+        <div class="projects-grid" id="projects-grid">
+          <!-- ბარათები ივსება JavaScript-ით CONFIG.projects-დან (იხ. ქვემოთ) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="section-label">04 /</span>
+          <h2 id="contact-title" data-i18n="contact.title">მოდი, ერთად შევქმნათ რამე კარგი</h2>
+          <p data-i18n="contact.text">თუ გაქვს იდეა, შეთავაზება ან უბრალოდ კითხვა — მომწერე, სიამოვნებით გიპასუხებ.</p>
+          <div class="contact-links" id="contact-links"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> <span data-i18n="footer.name">ლაშა მეტრეველი</span></span>
+      <span data-i18n="footer.built">აწყობილია HTML-ით, CSS-ით და JavaScript-ით</span>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       ⚙️ პარამეტრები — აქ შეცვალე შენი ბმულები და პროექტები.
+       ცარიელი ბმული ("") = ღილაკი არ გამოჩნდება.
+       ========================================================= */
+    const CONFIG = {
+      github:   "https://github.com/Fagus8",
+      linkedin: "",   // მაგ. "https://www.linkedin.com/in/your-name"
+      email:    "",   // მაგ. "you@example.com"
+
+      projects: [
+        {
+          icon: "weather",
+          title: { ka: "ამინდის საიტი", en: "Weather App" },
+          desc: {
+            ka: "ამინდის ვებ-აპლიკაცია, აწყობილი Angular-ით და გამოქვეყნებული Cloudflare-ზე.",
+            en: "A weather web app built with Angular and deployed on Cloudflare."
+          },
+          tags: ["Angular", "TypeScript", "Cloudflare"],
+          live: "",   // საიტის ბმული, მაგ. "https://weather.xxx.workers.dev"
+          repo: "https://github.com/Fagus8/weather"
+        },
+        {
+          icon: "medical",
+          title: { ka: "სამედიცინო საიტი", en: "Medical Website" },
+          desc: {
+            ka: "სამედიცინო კლინიკის ვებ-გვერდი — სერვისები, ექიმები და ვიზიტზე ჩაწერა. თანამედროვე, რესპონსიული დიზაინით.",
+            en: "A medical clinic website — services, doctors and appointment booking, with a modern responsive design."
+          },
+          tags: ["React", "SCSS", "JavaScript"],   // შეცვალე რეალური სტეკით
+          live: "",   // საიტის ბმული
+          repo: ""    // GitHub რეპოს ბმული
+        }
+        // ახალი პროექტის დასამატებლად დააკოპირე ზემოთა ბლოკი აქ.
+      ]
+    };
+
+    /* ---------- თარგმანები ---------- */
+    const I18N = {
+      ka: {
+        "meta.title": "ლაშა მეტრეველი | Lasha Metreveli — Front-End Developer",
+        "meta.desc": "ლაშა მეტრეველი (Lasha Metreveli) — Front-End დეველოპერი საქართველოდან. HTML, CSS, SCSS, JavaScript, TypeScript, React, Angular.",
+        "skip": "გადასვლა კონტენტზე",
+        "logo": "ლაშა მეტრეველი",
+        "nav.about": "ჩემ შესახებ", "nav.skills": "უნარები", "nav.projects": "პროექტები", "nav.contact": "კონტაქტი",
+        "aria.theme": "თემის შეცვლა", "aria.menu": "მენიუ", "aria.lang": "Switch to English",
+        "hero.eyebrow": "Front-End დეველოპერი · საქართველო",
+        "hero.name": "ლაშა მეტრეველი",
+        "hero.alt": "Lasha Metreveli",
+        "hero.tagline": "ვქმნი სუფთა, რესპონსიულ და მოსახერხებელ ვებ-ინტერფეისებს — დეტალებზე ყურადღებით და მომხმარებელზე ორიენტირებით.",
+        "hero.cta1": "პროექტების ნახვა", "hero.cta2": "დამიკავშირდი",
+        "about.title": "ჩემ შესახებ",
+        "about.p1": "გამარჯობა! მე ვარ ლაშა — Front-End დეველოპერი საქართველოდან. ვქმნი ვებ-გვერდებსა და აპლიკაციებს, სადაც სუფთა კოდი და კარგი დიზაინი ერთად მუშაობს.",
+        "about.p2": "ვმუშაობ HTML-ით, CSS-ით, JavaScript-ით, SCSS-ით, TypeScript-ით, React-ით და Angular-ით. მიყვარს რთული ამოცანის მარტივ, სწრაფ და ყველასთვის ხელმისაწვდომ ინტერფეისად ქცევა.",
+        "about.p3": "ამჟამად ვაგრძელებ სწავლას პროგრამული უზრუნველყოფის დეველოპინგის მიმართულებით და მუდმივად ვხვეწ ჩემს უნარებს ახალ პროექტებზე მუშაობით.",
+        "edu.title": "განათლება", "edu.now": "მიმდინარე",
+        "edu.1.date": "2026 — დღემდე", "edu.1.title": "პროგრამული უზრუნველყოფის დეველოპინგი",
+        "edu.2.title": "Front-End დეველოპმენტი (მე-4 დონე)",
+        "edu.3.date": "სერტიფიკატი",
+        "skills.title": "უნარები", "skills.sub": "ტექნოლოგიები და ინსტრუმენტები, რომლებსაც ყოველდღიურად ვიყენებ.",
+        "skills.core": "ძირითადი", "skills.frameworks": "ფრეიმვორკები", "skills.tools": "ინსტრუმენტები",
+        "projects.title": "პროექტები", "projects.sub": "ნამუშევრები, რომლებზეც ვიმუშავე — კოდი ღიაა GitHub-ზე.",
+        "projects.live": "საიტი", "projects.code": "კოდი",
+        "projects.more.title": "მეტი GitHub-ზე", "projects.more.desc": "ყველა რეპოზიტორია და ახალი ნამუშევრები ერთ ადგილას.",
+        "projects.more.link": "პროფილის ნახვა",
+        "contact.title": "მოდი, ერთად შევქმნათ რამე კარგი",
+        "contact.text": "თუ გაქვს იდეა, შეთავაზება ან უბრალოდ კითხვა — მომწერე, სიამოვნებით გიპასუხებ.",
+        "contact.email": "მომწერე",
+        "footer.name": "ლაშა მეტრეველი", "footer.built": "აწყობილია HTML-ით, CSS-ით და JavaScript-ით"
+      },
+      en: {
+        "meta.title": "Lasha Metreveli — Front-End Developer",
+        "meta.desc": "Lasha Metreveli — Front-End Developer from Georgia. HTML, CSS, SCSS, JavaScript, TypeScript, React, Angular.",
+        "skip": "Skip to content",
+        "logo": "Lasha Metreveli",
+        "nav.about": "About", "nav.skills": "Skills", "nav.projects": "Projects", "nav.contact": "Contact",
+        "aria.theme": "Toggle theme", "aria.menu": "Menu", "aria.lang": "ქართულზე გადართვა",
+        "hero.eyebrow": "Front-End Developer · Georgia",
+        "hero.name": "Lasha Metreveli",
+        "hero.alt": "ლაშა მეტრეველი",
+        "hero.tagline": "I build clean, responsive and user-friendly web interfaces — with care for the details and the people who use them.",
+        "hero.cta1": "View projects", "hero.cta2": "Get in touch",
+        "about.title": "About me",
+        "about.p1": "Hi! I'm Lasha — a Front-End Developer from Georgia. I build websites and apps where clean code and good design work together.",
+        "about.p2": "I work with HTML, CSS, SCSS, JavaScript, TypeScript, React and Angular. I enjoy turning complex problems into simple, fast and accessible interfaces.",
+        "about.p3": "I'm currently continuing my studies in Software Development and keep sharpening my skills by building new projects.",
+        "edu.title": "Education", "edu.now": "Current",
+        "edu.1.date": "2026 — present", "edu.1.title": "Software Development",
+        "edu.2.title": "Front-End Development (Level 4)",
+        "edu.3.date": "Certificate",
+        "skills.title": "Skills", "skills.sub": "Technologies and tools I use every day.",
+        "skills.core": "Core", "skills.frameworks": "Frameworks", "skills.tools": "Tools",
+        "projects.title": "Projects", "projects.sub": "Things I've built — the code is open on GitHub.",
+        "projects.live": "Live", "projects.code": "Code",
+        "projects.more.title": "More on GitHub", "projects.more.desc": "All repositories and new work in one place.",
+        "projects.more.link": "View profile",
+        "contact.title": "Let's build something great together",
+        "contact.text": "Have an idea, an offer or just a question? Drop me a message — I'd be happy to reply.",
+        "contact.email": "Email me",
+        "footer.name": "Lasha Metreveli", "footer.built": "Built with HTML, CSS & JavaScript"
+      }
+    };
+
+    /* ---------- ხატულები ---------- */
+    const ICONS = {
+      arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+      github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>',
+      linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+      mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+      medical: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>',
+      weather: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg>',
+      code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>'
+    };
+
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    let lang = store.get("lang") === "en" ? "en" : "ka";
+    const t = key => (I18N[lang] && I18N[lang][key]) || I18N.ka[key] || key;
+
+    /* ---------- პროექტები ---------- */
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      const cards = CONFIG.projects.map((p, i) => {
+        const links = [
+          p.live ? `<a class="link" href="${esc(p.live)}" target="_blank" rel="noopener">${t("projects.live")} ${ICONS.arrow}</a>` : "",
+          p.repo ? `<a class="link" href="${esc(p.repo)}" target="_blank" rel="noopener">${t("projects.code")} ${ICONS.arrow}</a>` : ""
+        ].join("");
+        return `
+          <article class="project reveal">
+            <div class="project-top">
+              <span class="project-icon">${ICONS[p.icon] || ICONS.code}</span>
+              <span class="project-num">${String(i + 1).padStart(2, "0")}</span>
+            </div>
+            <h3>${esc(p.title[lang] || p.title.ka)}</h3>
+            <p>${esc(p.desc[lang] || p.desc.ka)}</p>
+            <ul class="tags">${p.tags.map(tag => `<li>${esc(tag)}</li>`).join("")}</ul>
+            <div class="project-links">${links}</div>
+          </article>`;
+      });
+      cards.push(`
+        <article class="project more reveal">
+          <span class="project-icon">${ICONS.github}</span>
+          <h3 style="margin-top:18px">${t("projects.more.title")}</h3>
+          <p>${t("projects.more.desc")}</p>
+          <a class="link stretched" href="${esc(CONFIG.github)}" target="_blank" rel="noopener">${t("projects.more.link")} ${ICONS.arrow}</a>
+        </article>`);
+      grid.innerHTML = cards.join("");
+    }
+
+    /* ---------- კონტაქტი ---------- */
+    function renderContact() {
+      const box = document.getElementById("contact-links");
+      const items = [];
+      if (CONFIG.email) items.push(`<a class="btn btn-primary" href="mailto:${esc(CONFIG.email)}">${ICONS.mail}<span>${t("contact.email")}</span></a>`);
+      if (CONFIG.linkedin) items.push(`<a class="btn btn-ghost" href="${esc(CONFIG.linkedin)}" target="_blank" rel="noopener">${ICONS.linkedin}<span>LinkedIn</span></a>`);
+      if (CONFIG.github) items.push(`<a class="btn ${items.length ? "btn-ghost" : "btn-primary"}" href="${esc(CONFIG.github)}" target="_blank" rel="noopener">${ICONS.github}<span>GitHub</span></a>`);
+      box.innerHTML = items.join("");
+    }
+
+    /* ---------- ენა ---------- */
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.title = t("meta.title");
+      document.querySelector('meta[name="description"]').setAttribute("content", t("meta.desc"));
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+      const btn = document.getElementById("lang-toggle");
+      btn.textContent = lang === "ka" ? "EN" : "ქა";
+      btn.setAttribute("aria-label", t("aria.lang"));
+      renderProjects();
+      renderContact();
+      observeReveal();
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      lang = lang === "ka" ? "en" : "ka";
+      store.set("lang", lang);
+      applyLang();
+    });
+
+    /* ---------- თემა ---------- */
+    const root = document.documentElement;
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      store.set("theme", next);
+    });
+    window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", e => {
+      if (!store.get("theme")) root.setAttribute("data-theme", e.matches ? "light" : "dark");
+    });
+
+    /* ---------- მობილური მენიუ ---------- */
+    const menuBtn = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    const closeMenu = () => { navLinks.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); };
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.addEventListener("click", e => { if (e.target.closest("a")) closeMenu(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+
+    /* ---------- Header ჩრდილი სქროლზე ---------- */
+    const header = document.getElementById("header");
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    /* ---------- გამოჩენის ანიმაცია ---------- */
+    let io = null;
+    function observeReveal() {
+      const els = document.querySelectorAll(".reveal:not(.visible)");
+      if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        els.forEach(el => el.classList.add("visible"));
+        return;
+      }
+      if (!io) {
+        io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add("visible"); io.unobserve(entry.target); }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      }
+      els.forEach((el, i) => { el.style.transitionDelay = `${Math.min(i % 4, 3) * 70}ms`; io.observe(el); });
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.body.classList.remove("no-js");
+    applyLang();
+  </script>
+</body>
+</html>
