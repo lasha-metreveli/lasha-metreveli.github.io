@@ -26,13 +26,15 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="profile:first_name" content="Lasha">
   <meta property="profile:last_name" content="Metreveli">
-  <!-- გაზიარების სურათი (1200×630): ატვირთე og-image.png რეპოში და მოხსენი კომენტარი -->
-  <!-- <meta property="og:image" content="https://fagus8.github.io/og-image.png"> -->
-  <!-- <meta property="og:image:width" content="1200"> -->
-  <!-- <meta property="og:image:height" content="630"> -->
+  <!-- გაზიარების სურათი (1200×630) -->
+  <meta property="og:image" content="https://fagus8.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lasha Metreveli — Front-End Developer">
 
   <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fagus8.github.io/og-image.png">
   <meta name="twitter:title" content="Lasha Metreveli — Front-End Developer">
   <meta name="twitter:description" content="Front-End დეველოპერი საქართველოდან — React, TypeScript, Angular.">
 
@@ -55,7 +57,11 @@
           { "@type": "EducationalOrganization", "name": "Skillwill" },
           { "@type": "EducationalOrganization", "name": "IT Step Academy" }
         ],
-        "sameAs": ["https://github.com/Fagus8"]
+        "email": "mailto:l.metreveli88@gmail.com",
+        "sameAs": [
+          "https://github.com/Fagus8",
+          "https://www.linkedin.com/in/lashametreveli/"
+        ]
       },
       {
         "@type": "WebSite",
@@ -658,33 +664,32 @@
        ========================================================= */
     const CONFIG = {
       github:   "https://github.com/Fagus8",
-      linkedin: "",   // მაგ. "https://www.linkedin.com/in/your-name"
-      email:    "",   // მაგ. "you@example.com"
+      linkedin: "https://www.linkedin.com/in/lashametreveli/",
+      email:    "l.metreveli88@gmail.com",
 
       projects: [
         {
           icon: "weather",
-          title: { ka: "ამინდის საიტი", en: "Weather App" },
+          title: { ka: "SkyResort — ამინდი კურორტებზე", en: "SkyResort — Resort Weather" },
           desc: {
-            ka: "ამინდის ვებ-აპლიკაცია, აწყობილი Angular-ით და გამოქვეყნებული Cloudflare-ზე.",
-            en: "A weather web app built with Angular and deployed on Cloudflare."
+            ka: "საქართველოს მთისა და ზღვის კურორტების ამინდის საიტი: 7-დღიანი პროგნოზი, თოვლი, წყლის ტემპერატურა, ადგილების ძებნა მთელ მსოფლიოში და ტემპერატურის რუკა. სამ ენაზე — ქართული, ინგლისური, რუსული.",
+            en: "Weather for Georgia's mountain and seaside resorts: 7-day forecast, snow, water temperature, worldwide place search and a temperature map. Available in Georgian, English and Russian."
           },
-          tags: ["Angular", "TypeScript", "Cloudflare"],
-          live: "",   // საიტის ბმული, მაგ. "https://weather.xxx.workers.dev"
+          tags: ["Angular", "TypeScript", "Open-Meteo API", "Leaflet", "Cloudflare"],
+          live: "https://skyresort.ge",
           repo: "https://github.com/Fagus8/weather"
         },
         {
           icon: "medical",
-          title: { ka: "სამედიცინო საიტი", en: "Medical Website" },
+          title: { ka: "medical.ge — ვიზიტი ექიმთან", en: "medical.ge — Doctor Booking" },
           desc: {
-            ka: "სამედიცინო კლინიკის ვებ-გვერდი — სერვისები, ექიმები და ვიზიტზე ჩაწერა. თანამედროვე, რესპონსიული დიზაინით.",
-            en: "A medical clinic website — services, doctors and appointment booking, with a modern responsive design."
+            ka: "ექიმთან ვიზიტის ონლაინ დაჯავშნის პლატფორმა: პაციენტი პოულობს ექიმს და ჯავშნის თავისუფალ დროს, ექიმი მართავს განრიგსა და დიაგნოზებს, კლინიკა — თავის ექიმებს. ავტორიზაცია როლებით, REST API, Swagger დოკუმენტაცია და ტესტები.",
+            en: "An online doctor-appointment booking platform: patients find a doctor and book a free slot, doctors manage schedules and diagnoses, clinics manage their doctors. Role-based auth, REST API, Swagger docs and tests."
           },
-          tags: ["React", "SCSS", "JavaScript"],   // შეცვალე რეალური სტეკით
-          live: "",   // საიტის ბმული
-          repo: ""    // GitHub რეპოს ბმული
+          tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma"],
+          live: "",
+          repo: "https://github.com/Fagus8/final-project"
         }
-        // ახალი პროექტის დასამატებლად დააკოპირე ზემოთა ბლოკი აქ.
       ]
     };
 
