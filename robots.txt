@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# ძველი სავარჯიშო გვერდები — ძებნაში არ გამოჩნდეს
+Disallow: /Main.github.io/
+Disallow: /X-0/
 
 Sitemap: https://fagus8.github.io/sitemap.xml
