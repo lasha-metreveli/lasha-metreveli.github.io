@@ -84,7 +84,9 @@
   <!-- შრიფტები -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- თემა ჩაიტვირთოს ციმციმის გარეშე -->
   <script>
@@ -117,7 +119,7 @@
       --border-strong: rgba(255, 255, 255, .16);
       --text: #e8eaed;
       --muted: #9aa3ae;
-      --faint: #6b7480;
+      --faint: #868e9a;
       --accent: #8b9cff;
       --accent-strong: #a5b1ff;
       --accent-ink: #0b0d1f;
@@ -138,7 +140,7 @@
       --border-strong: rgba(20, 24, 31, .18);
       --text: #15181d;
       --muted: #555d68;
-      --faint: #7a828c;
+      --faint: #636b76;
       --accent: #4f46e5;
       --accent-strong: #4338ca;
       --accent-ink: #ffffff;
@@ -791,9 +793,9 @@
       const grid = document.getElementById("projects-grid");
       const cards = CONFIG.projects.map((p, i) => {
         const links = [
-          p.page ? `<a class="link" href="${lang === "en" ? "/en" : ""}/projects/${esc(p.page)}/">${t("projects.details")} ${ICONS.arrow}</a>` : "",
-          p.live ? `<a class="link" href="${esc(p.live)}" target="_blank" rel="noopener">${t("projects.live")} ${ICONS.arrow}</a>` : "",
-          p.repo ? `<a class="link" href="${esc(p.repo)}" target="_blank" rel="noopener">${t("projects.code")} ${ICONS.arrow}</a>` : ""
+          p.page ? `<a class="link" href="${lang === "en" ? "/en" : ""}/projects/${esc(p.page)}/" aria-label="${esc(t("projects.details") + " — " + (p.title[lang] || p.title.ka))}">${t("projects.details")} ${ICONS.arrow}</a>` : "",
+          p.live ? `<a class="link" href="${esc(p.live)}" target="_blank" rel="noopener" aria-label="${esc(t("projects.live") + " — " + (p.title[lang] || p.title.ka))}">${t("projects.live")} ${ICONS.arrow}</a>` : "",
+          p.repo ? `<a class="link" href="${esc(p.repo)}" target="_blank" rel="noopener" aria-label="${esc(t("projects.code") + " — " + (p.title[lang] || p.title.ka))}">${t("projects.code")} ${ICONS.arrow}</a>` : ""
         ].join("");
         return `
           <article class="project reveal">
