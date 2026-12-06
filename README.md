@@ -14,7 +14,7 @@ Currently studying Software Development at Skillwill.
 | Project | Description | Stack |
 | :--- | :--- | :--- |
 | [**SkyResort**](https://github.com/Fagus8/weather) · [live](https://skyresort.skyresort.workers.dev) | Weather for Georgia's mountain and seaside resorts — 7-day forecast, snow, water temperature, worldwide search, map. Georgian / English / Russian. | Angular, TypeScript, Leaflet, Cloudflare |
-| [**medical.ge**](https://github.com/Fagus8/final-project) | Online doctor-appointment booking platform with patient, doctor, clinic and admin roles, REST API, Swagger docs and tests. | Next.js, React, TypeScript, PostgreSQL, Prisma |
+| [**medical.ge**](https://github.com/Fagus8/final-project) · [live](https://medical-ge.netlify.app) | Online doctor-appointment booking platform with patient, doctor, clinic and admin roles, REST API, Swagger docs and tests. | Next.js, React, TypeScript, PostgreSQL, Prisma |
 
 ## 🛠 Skills
 
