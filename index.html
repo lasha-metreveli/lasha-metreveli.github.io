@@ -14,6 +14,9 @@
   <meta name="theme-color" content="#0a0b10" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://fagus8.github.io/">
+  <link rel="alternate" hreflang="ka" href="https://fagus8.github.io/">
+  <link rel="alternate" hreflang="en" href="https://fagus8.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://fagus8.github.io/">
   <link rel="sitemap" type="application/xml" href="https://fagus8.github.io/sitemap.xml">
 
   <!-- Open Graph (Facebook, LinkedIn, Telegram...) -->
@@ -223,6 +226,7 @@
       font-family: var(--font-mono); font-size: 13px; font-weight: 500;
       transition: border-color .2s, background-color .2s, transform .2s;
     }
+    a.icon-btn { text-decoration: none; }
     .icon-btn:hover { border-color: var(--border-strong); }
     .icon-btn:active { transform: scale(.96); }
     .icon-btn svg { width: 18px; height: 18px; }
@@ -514,7 +518,7 @@
           <li><a href="#contact" data-i18n="nav.contact">კონტაქტი</a></li>
         </ul>
         <div class="nav-tools">
-          <button class="icon-btn" id="lang-toggle" type="button" aria-label="Switch to English">EN</button>
+          <a class="icon-btn" id="lang-toggle" href="/en/" hreflang="en" aria-label="Switch to English">EN</a>
           <button class="icon-btn" id="theme-toggle" type="button" data-i18n-aria="aria.theme" aria-label="თემის შეცვლა">
             <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
             <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -676,6 +680,7 @@
             en: "Weather for Georgia's mountain and seaside resorts: 7-day forecast, snow, water temperature, worldwide place search and a temperature map. Available in Georgian, English and Russian."
           },
           tags: ["Angular", "TypeScript", "Open-Meteo API", "Leaflet", "Cloudflare"],
+          page: "skyresort",
           live: "https://skyresort.skyresort.workers.dev",
           repo: "https://github.com/Fagus8/weather"
         },
@@ -687,6 +692,7 @@
             en: "An online doctor-appointment booking platform: patients find a doctor and book a free slot, doctors manage schedules and diagnoses, clinics manage their doctors. Role-based auth, REST API, Swagger docs and tests."
           },
           tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma"],
+          page: "medical-ge",
           live: "https://medical-ge.netlify.app",
           repo: "https://github.com/Fagus8/final-project"
         }
@@ -718,7 +724,7 @@
         "skills.title": "უნარები", "skills.sub": "ტექნოლოგიები და ინსტრუმენტები, რომლებსაც ყოველდღიურად ვიყენებ.",
         "skills.core": "ძირითადი", "skills.frameworks": "ფრეიმვორკები", "skills.tools": "ინსტრუმენტები",
         "projects.title": "პროექტები", "projects.sub": "ნამუშევრები, რომლებზეც ვიმუშავე — კოდი ღიაა GitHub-ზე.",
-        "projects.live": "საიტი", "projects.code": "კოდი",
+        "projects.live": "საიტი", "projects.code": "კოდი", "projects.details": "დეტალურად",
         "projects.more.title": "მეტი GitHub-ზე", "projects.more.desc": "ყველა რეპოზიტორია და ახალი ნამუშევრები ერთ ადგილას.",
         "projects.more.link": "პროფილის ნახვა",
         "contact.title": "მოდი, ერთად შევქმნათ რამე კარგი",
@@ -749,7 +755,7 @@
         "skills.title": "Skills", "skills.sub": "Technologies and tools I use every day.",
         "skills.core": "Core", "skills.frameworks": "Frameworks", "skills.tools": "Tools",
         "projects.title": "Projects", "projects.sub": "Things I've built — the code is open on GitHub.",
-        "projects.live": "Live", "projects.code": "Code",
+        "projects.live": "Live", "projects.code": "Code", "projects.details": "Case study",
         "projects.more.title": "More on GitHub", "projects.more.desc": "All repositories and new work in one place.",
         "projects.more.link": "View profile",
         "contact.title": "Let's build something great together",
@@ -776,7 +782,8 @@
     };
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    let lang = store.get("lang") === "en" ? "en" : "ka";
+    // ენა გვერდის მისამართიდან: / — ქართული, /en/ — ინგლისური
+    const lang = document.documentElement.lang === "en" ? "en" : "ka";
     const t = key => (I18N[lang] && I18N[lang][key]) || I18N.ka[key] || key;
 
     /* ---------- პროექტები ---------- */
@@ -784,6 +791,7 @@
       const grid = document.getElementById("projects-grid");
       const cards = CONFIG.projects.map((p, i) => {
         const links = [
+          p.page ? `<a class="link" href="${lang === "en" ? "/en" : ""}/projects/${esc(p.page)}/">${t("projects.details")} ${ICONS.arrow}</a>` : "",
           p.live ? `<a class="link" href="${esc(p.live)}" target="_blank" rel="noopener">${t("projects.live")} ${ICONS.arrow}</a>` : "",
           p.repo ? `<a class="link" href="${esc(p.repo)}" target="_blank" rel="noopener">${t("projects.code")} ${ICONS.arrow}</a>` : ""
         ].join("");
@@ -828,17 +836,14 @@
       document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
       const btn = document.getElementById("lang-toggle");
       btn.textContent = lang === "ka" ? "EN" : "ქა";
+      btn.setAttribute("href", lang === "ka" ? "/en/" : "/");
+      btn.setAttribute("hreflang", lang === "ka" ? "en" : "ka");
       btn.setAttribute("aria-label", t("aria.lang"));
       renderProjects();
       renderContact();
       observeReveal();
     }
 
-    document.getElementById("lang-toggle").addEventListener("click", () => {
-      lang = lang === "ka" ? "en" : "ka";
-      store.set("lang", lang);
-      applyLang();
-    });
 
     /* ---------- თემა ---------- */
     const root = document.documentElement;
