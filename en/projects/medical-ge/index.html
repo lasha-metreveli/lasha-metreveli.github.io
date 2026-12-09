@@ -470,7 +470,23 @@
       .btn { flex: 1 1 auto; justify-content: center; }
       .code-card pre { font-size: 12.5px; padding: 18px; }
       .logo-text { display: none; }
+      .project-links { flex-wrap: wrap; gap: 6px 22px; }
     }
+    @media (max-width: 380px) {
+      .code-card pre { font-size: 11.5px; padding: 16px 14px; }
+      .container { width: min(var(--max), 100% - 28px); }
+    }
+    @media (max-width: 340px) {
+      .code-card pre { font-size: 10.5px; }
+    }
+    /* სენსორულ ეკრანებზე ბმულები და ღილაკები თითისთვის საკმარისად დიდი (≥44px) */
+    @media (pointer: coarse) {
+      .link { min-height: 44px; }
+      .icon-btn { min-width: 44px; min-height: 44px; }
+      .logo { min-height: 44px; }
+    }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    h1, h2, h3, p, li { overflow-wrap: break-word; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
