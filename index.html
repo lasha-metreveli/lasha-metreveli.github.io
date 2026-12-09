@@ -11,8 +11,7 @@
   <meta name="googlebot" content="index, follow">
   <!-- Google Search Console-ის HTML-tag ვერიფიკაცია: ჩასვი შენი კოდი content-ში და მოხსენი კომენტარი -->
   <!-- <meta name="google-site-verification" content="ᲩᲐᲡᲕᲘ_ᲙᲝᲓᲘ_ᲐᲥ"> -->
-  <meta name="theme-color" content="#0a0b10" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0b10">
   <link rel="canonical" href="https://lasha-metreveli.github.io/">
   <link rel="alternate" hreflang="ka" href="https://lasha-metreveli.github.io/">
   <link rel="alternate" hreflang="en" href="https://lasha-metreveli.github.io/en/">
@@ -104,9 +103,8 @@
     (function () {
       var t = null;
       try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t !== "light" && t !== "dark") {
-        t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      }
+      // ნაგულისხმევად ყოველთვის მუქი; ღია მხოლოდ მაშინ, თუ ვიზიტორმა თავად აირჩია
+      if (t !== "light" && t !== "dark") t = "dark";
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
@@ -867,9 +865,6 @@
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       store.set("theme", next);
-    });
-    window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", e => {
-      if (!store.get("theme")) root.setAttribute("data-theme", e.matches ? "light" : "dark");
     });
 
     /* ---------- მობილური მენიუ ---------- */
