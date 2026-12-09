@@ -6,7 +6,7 @@ I build clean, responsive and accessible web interfaces with **Angular**, **Reac
 Currently studying Software Development at Skillwill.
 
 🌐 **Portfolio:** [fagus8.github.io](https://fagus8.github.io)
-💼 **LinkedIn:** [linkedin.com/in/lashametreveli](https://www.linkedin.com/in/lashametreveli/)
+💼 **LinkedIn:** [linkedin.com/in/lasha-metreveli](https://www.linkedin.com/in/lasha-metreveli/)
 📫 **Email:** l.metreveli88@gmail.com
 
 ## 🚀 Featured projects
