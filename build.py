@@ -17,7 +17,7 @@ import json
 import os
 import re
 
-SITE = "https://fagus8.github.io"
+SITE = "https://lasha-metreveli.github.io"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TODAY = datetime.date.today().isoformat()
 
@@ -96,7 +96,7 @@ PROJECTS = [
         "slug": "medical-ge",
         "name": "medical.ge",
         "live": "https://medical-ge.netlify.app",
-        "repo": "https://github.com/Fagus8/final-project",
+        "repo": "https://github.com/lasha-metreveli/final-project",
         "stack": ["Next.js 16", "React 19", "TypeScript", "PostgreSQL", "Prisma", "Better Auth",
                   "Formik", "Zod", "SCSS Modules", "Vitest", "Swagger / OpenAPI", "Netlify"],
         "ka": {
@@ -146,7 +146,7 @@ PROJECTS = [
         "slug": "skyresort",
         "name": "SkyResort",
         "live": "https://skyresort.skyresort.workers.dev",
-        "repo": "https://github.com/Fagus8/weather",
+        "repo": "https://github.com/lasha-metreveli/weather",
         "stack": ["Angular", "TypeScript", "RxJS", "ngx-translate", "Open-Meteo API",
                   "OpenWeatherMap API", "Leaflet", "OpenStreetMap", "Cloudflare Workers"],
         "ka": {
