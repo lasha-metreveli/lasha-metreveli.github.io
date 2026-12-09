@@ -60,6 +60,8 @@
           { "@type": "EducationalOrganization", "name": "Skillwill" },
           { "@type": "EducationalOrganization", "name": "IT Step Academy" }
         ],
+        "image": "https://lasha-metreveli.github.io/og-image.png?v=2",
+        "knowsLanguage": ["ka", "en", "ru"],
         "email": "mailto:l.metreveli88@gmail.com",
         "sameAs": [
           "https://github.com/lasha-metreveli",
@@ -74,9 +76,19 @@
         "@id": "https://lasha-metreveli.github.io/#profilepage",
         "url": "https://lasha-metreveli.github.io/",
         "name": "Lasha Metreveli — Full-Stack Developer",
-        "dateModified": "2026-12-06T18:00:00+04:00",
+        "dateModified": "2026-12-09",
         "mainEntity": { "@id": "https://lasha-metreveli.github.io/#person" },
-        "isPartOf": { "@id": "https://lasha-metreveli.github.io/#website" }
+        "isPartOf": { "@id": "https://lasha-metreveli.github.io/#website" },
+        "hasPart": { "@id": "https://lasha-metreveli.github.io/#projects" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://lasha-metreveli.github.io/#projects",
+        "name": "Projects by Lasha Metreveli",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SkyResort — Resort Weather", "url": "https://lasha-metreveli.github.io/projects/skyresort/" },
+          { "@type": "ListItem", "position": 2, "name": "medical.ge — Doctor Appointment Booking", "url": "https://lasha-metreveli.github.io/projects/medical-ge/" }
+        ]
       },
       {
         "@type": "WebSite",
@@ -91,7 +103,11 @@
   </script>
 
   <!-- Favicon (SVG, ინიციალები) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b12'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='28' fill='%238b9cff'%3ELM%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <!-- შრიფტები -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -532,7 +548,7 @@
   <!-- ================= HEADER ================= -->
   <header class="header" id="header">
     <div class="container header-inner">
-      <a href="#top" class="logo" aria-label="Lasha Metreveli — home">
+      <a href="#top" class="logo" data-i18n-aria="aria.home" aria-label="LM — Lasha Metreveli, home">
         <span class="logo-mark" aria-hidden="true">LM</span>
         <span class="logo-text" data-i18n="logo">Lasha Metreveli</span>
       </a>
@@ -545,7 +561,7 @@
           <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
         <div class="nav-tools">
-          <a class="icon-btn" id="lang-toggle" href="/" hreflang="ka" aria-label="ქართულზე გადართვა">ქა</a>
+          <a class="icon-btn" id="lang-toggle" href="/" hreflang="ka" aria-label="ქა — ქართულზე გადართვა">ქა</a>
           <button class="icon-btn" id="theme-toggle" type="button" data-i18n-aria="aria.theme" aria-label="Toggle theme">
             <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
             <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -661,9 +677,32 @@
           <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
           <p class="section-sub" data-i18n="projects.sub">Things I've built — the code is open on GitHub.</p>
         </div>
-        <div class="projects-grid" id="projects-grid">
-          <!-- ბარათები ივსება JavaScript-ით CONFIG.projects-დან (იხ. ქვემოთ) -->
-        </div>
+        <div class="projects-grid" id="projects-grid"><!-- PRERENDER:projects --><article class="project">
+            <div class="project-top">
+              <span class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg></span>
+              <span class="project-num">01</span>
+            </div>
+            <h3>SkyResort — Resort Weather</h3>
+            <p>Weather for Georgia&#39;s mountain and seaside resorts: 7-day forecast, snow, water temperature, worldwide place search and a temperature map. Available in Georgian, English and Russian.</p>
+            <ul class="tags"><li>Angular</li><li>TypeScript</li><li>Open-Meteo API</li><li>Leaflet</li><li>Cloudflare</li></ul>
+            <div class="project-links"><a class="link" href="/en/projects/skyresort/" aria-label="Case study — SkyResort — Resort Weather">Case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="link" href="https://skyresort.skyresort.workers.dev" target="_blank" rel="noopener" aria-label="Live — SkyResort — Resort Weather">Live <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="link" href="https://github.com/lasha-metreveli/weather" target="_blank" rel="noopener" aria-label="Code — SkyResort — Resort Weather">Code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+          </article>
+          <article class="project">
+            <div class="project-top">
+              <span class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>
+              <span class="project-num">02</span>
+            </div>
+            <h3>medical.ge — Doctor Booking</h3>
+            <p>An online doctor-appointment booking platform: patients find a doctor and book a free slot, doctors manage schedules and diagnoses, clinics manage their doctors. Role-based auth, REST API, Swagger docs and tests.</p>
+            <ul class="tags"><li>Next.js</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li></ul>
+            <div class="project-links"><a class="link" href="/en/projects/medical-ge/" aria-label="Case study — medical.ge — Doctor Booking">Case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="link" href="https://medical-ge.netlify.app" target="_blank" rel="noopener" aria-label="Live — medical.ge — Doctor Booking">Live <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="link" href="https://github.com/lasha-metreveli/final-project" target="_blank" rel="noopener" aria-label="Code — medical.ge — Doctor Booking">Code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+          </article>
+        <article class="project more">
+          <span class="project-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+          <h3 style="margin-top:18px">More on GitHub</h3>
+          <p>All repositories and new work in one place.</p>
+          <a class="link stretched" href="https://github.com/lasha-metreveli" target="_blank" rel="noopener">View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article><!-- /PRERENDER --></div>
       </div>
     </section>
 
@@ -674,7 +713,7 @@
           <span class="section-label">04 /</span>
           <h2 id="contact-title" data-i18n="contact.title">Let's build something great together</h2>
           <p data-i18n="contact.text">Have an idea, an offer or just a question? Drop me a message — I'd be happy to reply.</p>
-          <div class="contact-links" id="contact-links"></div>
+          <div class="contact-links" id="contact-links"><!-- PRERENDER:contact --><a class="btn btn-primary" href="mailto:l.metreveli88@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email me</span></a><a class="btn btn-ghost" href="https://www.linkedin.com/in/lasha-metreveli/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a><a class="btn btn-ghost" href="https://github.com/lasha-metreveli" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>GitHub</span></a><a class="btn btn-ghost" href="https://www.youtube.com/channel/UCzzSobiXkHvDLofWJJ4LHng" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg><span>YouTube</span></a><!-- /PRERENDER --></div>
         </div>
       </div>
     </section>
@@ -735,7 +774,7 @@
         "skip": "გადასვლა კონტენტზე",
         "logo": "ლაშა მეტრეველი",
         "nav.about": "ჩემ შესახებ", "nav.skills": "უნარები", "nav.projects": "პროექტები", "nav.contact": "კონტაქტი",
-        "aria.theme": "თემის შეცვლა", "aria.menu": "მენიუ", "aria.lang": "Switch to English",
+        "aria.theme": "თემის შეცვლა", "aria.menu": "მენიუ", "aria.lang": "EN — Switch to English", "aria.home": "LM — ლაშა მეტრეველი, მთავარი",
         "hero.eyebrow": "Full-Stack დეველოპერი · საქართველო",
         "hero.name": "ლაშა მეტრეველი",
         "hero.alt": "Lasha Metreveli",
@@ -766,7 +805,7 @@
         "skip": "Skip to content",
         "logo": "Lasha Metreveli",
         "nav.about": "About", "nav.skills": "Skills", "nav.projects": "Projects", "nav.contact": "Contact",
-        "aria.theme": "Toggle theme", "aria.menu": "Menu", "aria.lang": "ქართულზე გადართვა",
+        "aria.theme": "Toggle theme", "aria.menu": "Menu", "aria.lang": "ქა — ქართულზე გადართვა", "aria.home": "LM — Lasha Metreveli, home",
         "hero.eyebrow": "Full-Stack Developer · Georgia",
         "hero.name": "Lasha Metreveli",
         "hero.alt": "ლაშა მეტრეველი",

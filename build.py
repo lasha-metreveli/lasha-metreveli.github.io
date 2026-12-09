@@ -50,6 +50,42 @@ def read_i18n(lang):
 EN = read_i18n("en")
 
 
+# ---------- 0. პროექტებისა და კონტაქტის ბლოკების წინასწარი აწყობა (SEO) ----------
+# ბარათებს JavaScript ავსებს; აქ იგივე კოდი Node.js-ით ეშვება და შედეგი პირდაპირ HTML-ში ჩაიწერება,
+# რომ საძიებო სისტემებმა და JavaScript-ის გარეშე ვიზიტორებმაც დაინახონ. Node.js თუ არ გაქვს, ეს ნაბიჯი გამოტოვდება.
+def prerender(html_src, lang):
+    import subprocess
+    start = html_src.index("    const CONFIG = {")
+    end = html_src.index("    /* ---------- ენა ---------- */")
+    code = html_src[start:end]
+    runner = (
+        "const els={};const document={documentElement:{lang:%s},"
+        "getElementById:id=>(els[id]=els[id]||{innerHTML:''})};"
+        "const localStorage={getItem(){return null},setItem(){}};const window={};\n%s\n"
+        "renderProjects();renderContact();"
+        "process.stdout.write(JSON.stringify({projects:els['projects-grid'].innerHTML,contact:els['contact-links'].innerHTML}));"
+    ) % (json.dumps(lang), code)
+    try:
+        out = subprocess.run(["node", "-e", runner], capture_output=True, text=True, check=True).stdout
+    except (FileNotFoundError, subprocess.CalledProcessError) as e:
+        print("⚠ prerender გამოტოვდა:", getattr(e, "stderr", e))
+        return html_src
+    data = json.loads(out)
+    for name, inner in data.items():
+        # ბარათები უკვე ჩანს — reveal ანიმაცია საჭირო არ არის
+        inner = inner.replace(" reveal\"", "\"").strip()
+        html_src = re.sub(r"<!-- PRERENDER:%s -->.*?<!-- /PRERENDER -->" % name,
+                          lambda m: f"<!-- PRERENDER:{name} -->{inner}<!-- /PRERENDER -->", html_src, flags=re.S)
+    return html_src
+
+
+src = prerender(src, "ka")
+# ProfilePage-ის განახლების თარიღი — ყოველი აწყობისას დღევანდელი
+src = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{TODAY}"', src, count=1)
+open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(src)
+print("✓ index.html (prerender)")
+
+
 # ---------- 1. ინგლისური მთავარი გვერდი ----------
 def build_en_home():
     s = src
@@ -87,6 +123,7 @@ def build_en_home():
         f'<a class="icon-btn" id="lang-toggle" href="/" hreflang="ka" aria-label="{html.escape(EN["aria.lang"], quote=True)}">ქა</a>',
         s,
     )
+    s = prerender(s, "en")
     write("en/index.html", s)
 
 
@@ -296,7 +333,7 @@ def project_page(p, lang):
 <body>
   <header class="header" id="header">
     <div class="container header-inner">
-      <a href="{home}" class="logo" aria-label="Lasha Metreveli — home">
+      <a href="{home}" class="logo" aria-label="LM — {ui['name']}, {'მთავარი' if lang == 'ka' else 'home'}">
         <span class="logo-mark" aria-hidden="true">LM</span>
         <span class="logo-text">{ui['name']}</span>
       </a>
