@@ -283,9 +283,9 @@ def project_page(p, lang):
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
   <meta property="og:locale" content="{ui['locale']}">
-  <meta property="og:image" content="{SITE}/og-image.png">
+  <meta property="og:image" content="{SITE}/og-image.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{SITE}/og-image.png">
+  <meta name="twitter:image" content="{SITE}/og-image.png?v=2">
   <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}
   </script>
