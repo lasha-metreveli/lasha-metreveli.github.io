@@ -81,7 +81,7 @@ def prerender(html_src, lang):
 
 src = prerender(src, "ka")
 # ProfilePage-ის განახლების თარიღი — ყოველი აწყობისას დღევანდელი
-src = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{TODAY}"', src, count=1)
+src = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{TODAY}T12:00:00+04:00"', src, count=1)
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(src)
 print("✓ index.html (prerender)")
 
